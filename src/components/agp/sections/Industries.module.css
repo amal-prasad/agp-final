@@ -18,7 +18,8 @@
   gap: clamp(12px, 1.4vw, 24px);
   padding: 0 var(--gutter) 8px;
   list-style: none;
-  overflow-x: auto;
+  /* Sideways only. Left unset, the other axis becomes auto too, and the cards still rising would let the row swallow the page's scroll */
+  overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   cursor: grab;
