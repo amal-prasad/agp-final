@@ -42,7 +42,7 @@ Not allowed: section eyebrows above headings (use `<Mark>` at the top of a chapt
 
 - One file pair per section: `src/components/agp/sections/<Name>.tsx` and `<Name>.module.css`, one named export `<Name>`. Touch nothing else.
 - Styles in the CSS module, mobile first. Breakpoints 640, 900, 1200px. Side padding `var(--gutter)`.
-- Use `svh`, never `vh`. Nothing may scroll sideways from 320px to 2560px. No pinned scene may hide content on a 360 x 640 screen.
+- Use `svh`, never `vh`. A pinned stage and its wrapper are the exception: `lvh`, so its colour still reaches the bottom when a phone hides its address bar. Nothing may scroll sideways from 320px to 2560px. No pinned scene may hide content on a 360 x 640 screen.
 - Animate only `transform` and `opacity`. `prefers-reduced-motion: reduce` shows the finished state.
 - `"use client"` only where there is state or `useProgress`. No new dependencies.
 - Images through `next/image` with real `width`/`height` and `sizes`; below the fold stays lazy. The site is a static export with no image server, so `getImageProps` gives no `srcSet`: use `.src` in a `<source>`.

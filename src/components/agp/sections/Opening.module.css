@@ -1,6 +1,6 @@
 .wrap {
   position: relative;
-  height: calc(100svh + var(--pace) * 520svh); /* stage, then 4.2 of scene and 1 of the next chapter opening over the pinned phone */
+  height: calc(100lvh + var(--pace) * 520lvh); /* stage, then 4.2 of scene and 1 of the next chapter opening over the pinned phone */
   background: var(--paper);
 }
 .stage {
@@ -11,7 +11,7 @@
   --phone: 0;
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100lvh; /* as in Chapter.module.css: the colour fills the tallest screen, the words keep to the smallest */
   min-height: 540px;
   overflow: clip;
   background: var(--paper);
@@ -45,7 +45,9 @@
 }
 .hero {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100svh;
+  min-height: 540px;
   display: flex;
   flex-direction: column;
   padding: clamp(14px, 2vw, 26px) var(--gutter);
@@ -94,7 +96,9 @@
 /* ---- The message nobody answered ---- */
 .problem {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100svh;
+  min-height: 540px;
   padding: clamp(16px, 2vw, 28px) var(--gutter);
   opacity: var(--ask);
   pointer-events: none;
@@ -189,7 +193,7 @@
   padding: clamp(16px, 2vw, 28px) var(--gutter) 0;
   background: var(--peach);
   /* The lights come on: a circle opening from where the message sits */
-  clip-path: circle(calc(var(--day) * 130%) at 50% 66%);
+  clip-path: circle(calc(var(--day) * 130%) at 50% 66svh);
   pointer-events: none;
 }
 .answer > :first-child {
@@ -394,7 +398,7 @@
     width: 270px;
   }
   .answer {
-    clip-path: circle(calc(var(--day) * 130%) at 79% 42%);
+    clip-path: circle(calc(var(--day) * 130%) at 79% 42svh);
   }
   .bubble {
     font-size: 0.875rem;
@@ -421,7 +425,7 @@
     display: block;
     position: absolute;
     left: var(--gutter);
-    bottom: 20px;
+    bottom: calc(100lvh - 100svh + 20px);
     color: var(--soft);
     font-size: 0.875rem;
     opacity: var(--phone);
@@ -455,12 +459,12 @@
 
 @media (max-width: 899px) {
   .wrap {
-    height: calc(100svh + var(--pace) * 420svh); /* the bubbles below take the overlap instead */
+    height: calc(100lvh + var(--pace) * 420lvh); /* the bubbles below take the overlap instead */
   }
 }
 @media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 479px) {
   .wrap {
-    height: calc(100svh + var(--pace) * 420svh);
+    height: calc(100lvh + var(--pace) * 420lvh);
   }
   .below {
     height: auto;

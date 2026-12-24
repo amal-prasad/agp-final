@@ -54,14 +54,16 @@ export function Opening() {
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
+  const night = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const spots = useRef<{ hero: Spot; night: Spot; dock: Spot } | null>(null);
 
   // Where the message card rests in each act. Measured from layout, so transforms do not disturb it.
   useEffect(() => {
     const measure = () => {
-      if (!stage.current || !card.current || !slot.current) return;
-      const { offsetWidth: w, offsetHeight: h } = stage.current;
+      if (!stage.current || !card.current || !slot.current || !night.current) return;
+      const { offsetWidth: w, offsetHeight: h } = stage.current; // the picture covers all of this
+      const seen = night.current.offsetHeight; // what is left of it while a phone shows its address bar
       let x = 0;
       let y = 0;
       for (let el: HTMLElement | null = slot.current; el && el !== stage.current; el = el.offsetParent as HTMLElement | null) {
@@ -75,7 +77,7 @@ export function Opening() {
       slot.current.style.height = `${ch * s}px`;
       spots.current = {
         hero: onPhone(w, h, cw),
-        night: roomy ? { x: w * 0.79, y: h * 0.42, s: 1.3 } : { x: w / 2, y: h * 0.66, s: Math.min(1.08, (w - 40) / cw) },
+        night: roomy ? { x: w * 0.79, y: seen * 0.42, s: 1.3 } : { x: w / 2, y: seen * 0.66, s: Math.min(1.08, (w - 40) / cw) },
         dock: { x: x + slot.current.offsetWidth / 2, y: y + (ch * s) / 2, s },
       };
       stage.current.dataset.placed = "true";
@@ -158,7 +160,7 @@ export function Opening() {
             </div>
           </div>
 
-          <div className={styles.problem} data-ground="plum">
+          <div ref={night} className={styles.problem} data-ground="plum">
             <Mark topic={problem.topic} time={problem.time} />
             <div className={styles.problemText}>
               <h2 className="agp-say">{say(problem.title)}</h2>
