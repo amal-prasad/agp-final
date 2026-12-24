@@ -27,6 +27,7 @@ Started 24 December 2026. Nothing is committed or published yet.
 | Only Untouch Destination and Janshakti Ujala named as software clients | Client's answer |
 | Print work is a short heritage note with print client names | Client's answer |
 | Visitors type in a box on the page; sending opens WhatsApp 79997 87808 with the text ready | Client asked to text from the website itself. The site has no inbox or server, so WhatsApp still delivers. To deliver without it, choose an inbox or service first |
+| Static export served by Cloudflare (`wrangler.jsonc`), no OpenNext adapter | Every page is static, and the adapter refuses Next 16.4 (needs 16.5.2 or newer), which failed the deploy. Docker sets `NEXT_OUTPUT=standalone` |
 | Hero is one still life with one message | Client: the turning screens were "too busy", wanted something quiet like a photographed phone on a tray |
 | Everything after the film rebuilt, far fewer words | Client: the page got worse from "By industry" on. Inspired by rejouice.com, see `docs/research/rejouice.com/BRIEF.md` |
 | Pictures are our own 3D renders | One light, one camera, one set. Made in Blender with `scripts/agp-media/still/`, so any screen can be swapped and rendered again |
@@ -49,6 +50,6 @@ Scroll pace is one number, `PACE` in `src/components/agp/turns.ts` (1.35; higher
 
 ## Open
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain before publishing
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain as a build variable in Cloudflare, so shared links show the picture
 - [ ] Client: old site shows other contacts (+91 94795 25913, agpenterprises2019@gmail.com). Confirm the new ones replace them everywhere
 - [ ] `public/agp/cards` and `public/agp/work` are only used to make the still-life pictures. Visitors never load them; move them out of `public/` when convenient

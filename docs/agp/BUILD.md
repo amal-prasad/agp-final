@@ -45,7 +45,7 @@ Not allowed: section eyebrows above headings (use `<Mark>` at the top of a chapt
 - Use `svh`, never `vh`. Nothing may scroll sideways from 320px to 2560px. No pinned scene may hide content on a 360 x 640 screen.
 - Animate only `transform` and `opacity`. `prefers-reduced-motion: reduce` shows the finished state.
 - `"use client"` only where there is state or `useProgress`. No new dependencies.
-- Images through `next/image` with real `width`/`height` and `sizes`; below the fold stays lazy.
+- Images through `next/image` with real `width`/`height` and `sizes`; below the fold stays lazy. The site is a static export with no image server, so `getImageProps` gives no `srcSet`: use `.src` in a `<source>`.
 - Real buttons and links, 44px touch targets, visible focus, labels on inputs, keyboard works.
 - Contrast: body text 4.5:1. `--ink` and `--soft` pass on every ground.
 - TypeScript strict, no `any`. Explain only what the code cannot.

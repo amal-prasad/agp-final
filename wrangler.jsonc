@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "agp-final",
+  "compatibility_date": "2026-12-17",
+  // Builds the site even if no build command is set in the Cloudflare dashboard.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}

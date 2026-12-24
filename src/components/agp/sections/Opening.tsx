@@ -138,7 +138,7 @@ export function Opening() {
       <section ref={wrap} className={styles.wrap} data-ground="white">
         <div ref={stage} className={styles.stage} data-act="hero" data-chat="0">
           <picture className={styles.photo}>
-            <source media="(min-aspect-ratio: 1/1)" srcSet={wide.srcSet} sizes={wide.sizes} />
+            <source media="(min-aspect-ratio: 1/1)" srcSet={wide.src} />
             <img {...tall} alt="" />
           </picture>
           <div className={styles.night} />

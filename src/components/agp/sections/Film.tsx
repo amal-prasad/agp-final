@@ -48,7 +48,7 @@ export function Film() {
             ) : (
               <>
                 <picture>
-                  <source media={TALL} srcSet={tall.srcSet} sizes={tall.sizes} />
+                  <source media={TALL} srcSet={tall.src} />
                   <img {...wide} alt="" className={styles.media} />
                 </picture>
                 <button type="button" className={styles.play} onClick={() => setPlaying(matchMedia(TALL).matches ? film.tall : film.wide)}>
