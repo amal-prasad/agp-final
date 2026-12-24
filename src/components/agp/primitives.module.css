@@ -1,0 +1,9 @@
+.mark {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+}

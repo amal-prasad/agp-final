@@ -1,0 +1,49 @@
+/* The stage before stays pinned until its wrapper ends; this one starts a screen (the stage) plus one turn above that end, so it opens over the last pinned screen. */
+.chapter {
+  position: relative;
+  margin-top: calc(-100lvh * (1 + var(--pace)));
+  pointer-events: none; /* the chapter before it stays clickable until this one opens */
+}
+.chapter::after {
+  content: "";
+  display: block;
+  height: calc(var(--screens) * var(--pace) * 100lvh);
+}
+/* The colour fills the tallest screen, so no other colour shows when a phone hides its address bar; the content keeps to the smallest. */
+.stage {
+  position: sticky;
+  top: 0;
+  min-height: 100lvh;
+  overflow: clip;
+  background: var(--ground);
+  pointer-events: auto;
+}
+.frame {
+  position: relative;
+  height: 100svh;
+  transform-origin: 50% 50%;
+}
+.last {
+  height: auto;
+}
+
+/* Reduced motion, no script, or a phone on its side: a plain page with everything in its finished state. */
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 479px) {
+  .chapter {
+    margin-top: 0;
+  }
+  .chapter::after {
+    display: none;
+  }
+  .stage {
+    position: relative;
+    min-height: 0;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .frame {
+    height: auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

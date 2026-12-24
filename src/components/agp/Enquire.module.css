@@ -1,0 +1,168 @@
+/* One sheet, three rows on one left edge: what you need, your words, send. */
+.composer {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--field);
+  transition: border-color 0.18s;
+}
+.composer:has(textarea:focus) {
+  border-color: var(--ink);
+}
+.needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.needs span {
+  margin-right: 6px;
+  color: var(--soft);
+}
+.needs button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--soft);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s, box-shadow 0.18s, color 0.18s;
+}
+.needs button:hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent); /* the outline is kept for the chosen ones */
+  color: var(--ink);
+}
+.needs button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--ink) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
+}
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  max-height: 30svh;
+  padding: 18px 20px;
+  border: 0;
+  outline: 0; /* the sheet around it shows focus */
+  background: none;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+}
+.composer textarea::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.end {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 0 20px 20px;
+}
+.end p {
+  color: var(--soft);
+}
+.end p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 560;
+}
+.end p a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 479px) {
+  .needs {
+    padding: 16px 16px 14px;
+  }
+  .needs span {
+    width: 100%;
+  }
+  .composer textarea {
+    padding: 14px 16px;
+  }
+  .end {
+    padding: 0 16px 8px;
+  }
+  .end > :global(.agp-button) {
+    width: 100%;
+  }
+  .end p {
+    margin-inline: auto;
+  }
+}
+
+/* A sheet from the bottom on phones, a panel in the corner by the button on wide screens */
+.dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--ground);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(17 8 22 / 0.5); /* --plum-black */
+}
+.panel {
+  padding: 20px var(--gutter) calc(16px + env(safe-area-inset-bottom));
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.head h2 {
+  font-size: clamp(1.625rem, 7vw, 2rem);
+  line-height: 1.1;
+}
+.head button {
+  flex: none;
+  min-height: 44px;
+  margin: -6px -8px 0 0;
+  padding: 0 8px;
+  color: var(--soft);
+  cursor: pointer;
+}
+.head button:hover {
+  color: var(--ink);
+}
+@media (min-width: 640px) {
+  .dialog {
+    inset: auto 24px 24px auto;
+    width: 520px;
+    border-radius: 24px;
+  }
+  .panel {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: rise 0.4s var(--ease-out);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}

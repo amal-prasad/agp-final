@@ -1,0 +1,69 @@
+.root {
+  --in: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(40px, 12svh, 160px) var(--gutter) clamp(16px, 2.4vw, 40px);
+}
+.enquiry {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+}
+.ask {
+  max-width: 11ch;
+  transform: translateY(calc((1 - var(--in)) * 22svh));
+}
+.write {
+  transform: translateY(calc((1 - var(--in)) * 60svh));
+}
+.footer {
+  opacity: clamp(0, (var(--in) - 0.82) * 6, 1); /* waits until .write has slid clear of it */
+  --p: 1;
+  margin-top: auto;
+  padding-top: clamp(64px, 12svh, 160px);
+}
+.details {
+  display: grid;
+  font-size: 1rem;
+}
+.details > * {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.details a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.details span {
+  color: var(--soft);
+}
+/* The wordmark rises out of the page edge */
+.mark {
+  margin-top: clamp(16px, 3vw, 40px);
+  overflow: hidden;
+  color: var(--blush); /* the logo red is 3:1 here and turns muddy */
+}
+.mark svg {
+  display: block;
+  width: 100%;
+  transform: translateY(calc((1 - var(--p)) * 85%));
+}
+@media (min-width: 900px) {
+  .enquiry {
+    grid-template-columns: 1fr minmax(0, 680px);
+    align-items: start;
+  }
+  .details {
+    grid-template-columns: auto auto 1fr auto;
+    column-gap: clamp(24px, 4vw, 72px);
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 479px) {
+  .ask,
+  .write,
+  .mark svg {
+    transform: none !important;
+  }
+}

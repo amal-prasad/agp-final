@@ -1,0 +1,182 @@
+/* One job at a time: its name comes forward, its picture lands on the pile and its time gets the two ticks of a sent message. */
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(16px, 2vw, 28px) var(--gutter) 84px;
+}
+.head {
+  margin-top: clamp(10px, 2svh, 24px);
+  font-size: clamp(2.375rem, min(12.8vw, 6.6svh), 4.5rem);
+}
+.list {
+  position: relative;
+  flex: 1;
+  margin: clamp(16px, 7svh, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Phones: the jobs share one place */
+.row {
+  --wait: 0;
+  --done: 0;
+  --now: 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.shot {
+  flex: none;
+  order: -1;
+  width: min(100%, 50svh);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--blush);
+  box-shadow: 0 2px 6px rgb(var(--shade) / 0.08), 0 22px 48px rgb(var(--shade) / 0.12);
+  opacity: calc((1 - var(--wait)) * 3 - 0.6);
+  /* Each picture lands on the pile; the ones under it lean back */
+  transform: translate(calc(var(--wait) * 90%), calc(var(--done) * -9px)) rotate(calc(var(--wait) * 7deg - var(--done) * 2deg)) scale(calc(1 - var(--done) * 0.03));
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.service {
+  margin-top: 26px;
+  font-family: var(--serif);
+  font-size: clamp(2.125rem, 11.5vw, 3.75rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: var(--now);
+  transform: translateY(calc((var(--wait) - var(--done)) * 40px));
+}
+.line {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: clamp(1.125rem, 4.9vw, 1.375rem);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  opacity: var(--now);
+  transform: translateY(calc((var(--wait) - var(--done)) * 24px));
+}
+.line strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+.when {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  opacity: var(--now);
+}
+.ticks {
+  width: 1.4em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  clip-path: inset(0 calc(var(--wait) * 250%) 0 0); /* drawn from left to right as the picture lands */
+}
+
+@media (min-width: 900px) {
+  .board {
+    --pic: min(44vw, 84svh);
+    --row: min(5vw, 8.8svh);
+    padding-bottom: 28px;
+  }
+  .head {
+    max-width: 8em;
+    font-size: min(5.4vw, 10svh);
+  }
+  .list {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: calc(100% - var(--pic) - 5vw);
+    margin-top: 0;
+  }
+  .row {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--row);
+    border-top: 1px solid var(--line);
+  }
+  .service {
+    margin: 0;
+    font-size: min(3.1vw, 5.8svh);
+    opacity: calc(0.56 + var(--now) * 0.44);
+    transform: translateY(0.09em) scale(calc(1 + var(--now) * 0.12)); /* the letters sit high in their line */
+    transform-origin: 0 55%;
+  }
+  .when {
+    margin: 0;
+    font-size: clamp(0.875rem, 1.25vw, 1.25rem);
+    opacity: 1;
+  }
+  .shot {
+    position: absolute;
+    right: var(--gutter);
+    top: calc(47svh - var(--pic) * 0.333);
+    width: var(--pic);
+  }
+  .line {
+    position: absolute;
+    margin: 0;
+    top: calc(47svh + var(--pic) * 0.333 + 28px);
+    right: var(--gutter);
+    width: var(--pic);
+    font-size: min(1.9vw, 2.125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 479px) {
+  .board {
+    height: auto;
+    padding-bottom: 48px;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 48px 36px;
+    width: auto;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .row {
+    position: static;
+    display: block;
+    height: auto;
+    border: 0;
+  }
+  .service,
+  .shot,
+  .line,
+  .when {
+    position: static;
+    width: auto;
+    max-width: 640px;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .service {
+    margin: 0 0 14px;
+    font-size: clamp(2.125rem, 6vw, 3.5rem);
+  }
+  .line {
+    margin-top: 18px;
+  }
+  .when {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+}

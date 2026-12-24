@@ -1,0 +1,46 @@
+.dock {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: transform 0.5s var(--ease-out), visibility 0s;
+}
+.dock[data-show="false"] {
+  transform: translate(-50%, 160%);
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0s 0.3s;
+}
+/* The message box opens in its place */
+.dock:has(~ dialog[open]) {
+  visibility: hidden;
+}
+.dock a {
+  box-shadow: 0 6px 22px rgb(var(--shade) / 0.2); /* it floats over pictures too */
+}
+/* Very short phones: keep clear of the last chat bubble */
+@media (max-height: 600px) {
+  .dock {
+    bottom: 6px;
+  }
+  .dock a {
+    min-height: 44px;
+  }
+}
+@media (min-width: 900px) {
+  .dock {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    transform: none;
+  }
+  .dock[data-show="false"] {
+    transform: translateY(160%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    transition: none !important;
+  }
+}

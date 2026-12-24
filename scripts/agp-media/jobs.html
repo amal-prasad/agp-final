@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="fonts" content="Archivo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=block">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ground:#ffdade;--field:#f6eff5;--ink:#36193a;--soft:#674e6a;--line:#e7dfe8;--bubble:#d9fdd3;--tint:#ffdade}
+body{width:520px;font-family:Archivo,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.shot{width:480px;height:320px;position:relative;overflow:hidden;background:var(--ground);margin-bottom:10px}
+.shot *{letter-spacing:-.005em}
+.win{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(54,25,58,.14);overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;border-bottom:1px solid var(--line)}
+.bar b{font-size:19px;font-weight:600}
+.bar small{display:block;font-size:13px;color:var(--soft);margin-top:1px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag.hot{background:#ffe0c2;color:#8f4300}
+.tag.set{background:var(--ink);color:#fff}
+.tag.line{border:1.5px solid var(--line)}
+.msg{border-radius:14px;padding:11px 14px 9px;font-size:17px;line-height:1.36}
+.msg time{display:block;text-align:right;font-size:12px;color:var(--soft);margin-top:4px}
+.in{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.out{background:var(--bubble);border-bottom-right-radius:4px}
+
+/* Each job lies on its own pastel: the page tokens and two more at the same lightness and strength */
+#crm{--ground:oklch(.92 .045 300)}
+#followup{--ground:#ffddca}
+#website{--ground:#cceeda}
+#reports{--ground:oklch(.92 .045 95)}
+
+/* assistant */
+#assistant .win{left:40px;top:22px;width:480px;height:340px}
+#assistant .bar{height:56px}
+#assistant .chat{padding:10px 64px 0 20px;display:flex;flex-direction:column;gap:9px}
+#assistant .msg{font-size:17px;padding:9px 14px 6px}
+#assistant .out{align-self:flex-end;max-width:300px}
+#assistant .in{align-self:flex-start;max-width:348px}
+.pdf{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--field);font-size:15px;font-weight:600}
+.pdf i{font-style:normal;font-size:11px;font-weight:650;color:#fff;background:var(--ink);border-radius:4px;padding:5px 5px 4px}
+
+/* crm */
+#crm .win{left:40px;top:30px;width:480px;height:340px}
+#crm .bar{height:68px}
+#crm .bar .tag{margin-left:auto;margin-right:44px}
+#crm dl div{display:flex;align-items:center;height:43px;margin-left:20px;border-bottom:1px solid var(--line)}
+#crm dt{width:108px;font-size:15px;color:var(--soft)}
+#crm dd{font-size:18px;font-weight:600;white-space:nowrap}
+
+/* followup */
+#followup .win{left:-14px;top:28px;width:448px;height:340px}
+#followup .bar{padding-left:40px}
+#followup .body{padding:18px 24px 0 40px}
+.step{display:flex;gap:14px;position:relative;font-size:15px;color:var(--soft)}
+.step>i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:2px;background:var(--ink)}
+.step b{color:var(--ink);font-weight:600}
+.step.first{padding-bottom:20px}
+.step.first::after{content:"";position:absolute;left:6px;top:22px;bottom:4px;width:2px;background:var(--line)}
+.step.next>i{background:#fff;border:3.5px solid var(--ink)}
+#followup .next .msg{margin-top:10px;width:336px;color:var(--ink);font-size:18px}
+#followup .when{margin-top:12px;display:flex;gap:8px}
+#followup .note{position:absolute;left:300px;top:6px;display:none}
+
+/* website: the live janshaktiujala.in phone page, cropped above the news photos */
+#website .phone{position:absolute;left:92px;top:22px;width:296px;height:380px;background:#e6e3e2;border-radius:40px;padding:8px;box-shadow:0 14px 36px rgba(54,25,58,.12)}
+#website .screen{width:100%;height:100%;background:#f5f4f0;border-radius:33px;overflow:hidden;padding-top:14px}
+#website img{display:block;width:100%}
+/* reports */
+#reports .win{left:36px;top:30px;width:480px;height:340px}
+#reports .bar{justify-content:space-between;padding-right:56px}
+#reports ul{list-style:none;padding:8px 0 0 22px;width:420px}
+#reports li{padding-top:14px}
+#reports li p{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:600}
+#reports li p b{font-size:26px;font-weight:650;line-height:1}
+#reports li i{display:block;height:14px;border-radius:99px;background:#d9cbdc;margin-top:9px}
+#reports li:first-child i{background:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="shot" id="assistant" data-out="jobs/assistant.webp" data-w="960" data-h="640" data-max="45">
+  <div class="win">
+    <div class="bar"><span class="av">R</span><div><b>Ridgeline Trips</b><small>online</small></div></div>
+    <div class="chat">
+      <div class="msg out">Hi, what is the price for Kasar Devi and Munsiyari? We are 8 people.<time>11:47 pm</time></div>
+      <div class="msg in">Hi Ananya! Yes, January is open. 6 days, ₹15,500 each. Here is the plan.
+        <div class="pdf"><i>PDF</i>Itinerary.pdf</div><time>11:47 pm</time></div>
+    </div>
+  </div>
+</div>
+
+<div class="shot" id="crm" data-out="jobs/crm.webp" data-w="960" data-h="640" data-max="45">
+  <div class="win">
+    <div class="bar"><span class="av">A</span><div><b>Ananya</b><small>90000 00001</small></div><span class="tag hot">Hot</span></div>
+    <dl>
+      <div><dt>Trip</dt><dd>Kasar Devi and Munsiyari</dd></div>
+      <div><dt>Group</dt><dd>8 people</dd></div>
+      <div><dt>Month</dt><dd>January</dd></div>
+      <div><dt>Came from</dt><dd>Ad: Kumaon road trip</dd></div>
+      <div><dt>First wrote</dt><dd>11:47 pm</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="shot" id="followup" data-out="jobs/followup.webp" data-w="960" data-h="640" data-max="45">
+  <div class="win">
+    <div class="bar"><span class="av">A</span><div><b>Ananya</b><small>Follow-up</small></div></div>
+    <div class="body">
+      <div class="step first"><i></i><div><b>Answer sent</b> at 11:47 pm. No reply yet.</div></div>
+      <div class="step next"><i></i><div><b>Next day, 10:00 am</b>
+        <div class="msg out">Hi Ananya, shall I hold 8 seats for the January batch?<time>10:00 am</time></div>
+        <div class="when"><span class="tag set">Scheduled</span><span class="tag line">Team is told if needed</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="shot" id="website" data-out="jobs/website.webp" data-w="960" data-h="640" data-max="45">
+  <div class="phone"><div class="screen"><img src="janshakti-site.png" alt=""></div></div>
+</div>
+
+<div class="shot" id="reports" data-out="jobs/reports.webp" data-w="960" data-h="640" data-max="45">
+  <div class="win">
+    <div class="bar"><b>Bookings by ad</b><span class="tag line">Last 30 days</span></div>
+    <ul>
+      <li><p>Snow treks from Delhi<b>15</b></p><i style="width:100%"></i></li>
+      <li><p>Long weekend in Himachal<b>8</b></p><i style="width:53%"></i></li>
+      <li><p>Kumaon road trip<b>7</b></p><i style="width:47%"></i></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

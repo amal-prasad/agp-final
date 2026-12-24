@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="fonts" content="Archivo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=block">
+<style>
+/* Film poster on a light ground: two of the desks the film walks through, rows from src/content/agp.ts.
+   Type is large because the poster is shown about 320px wide on a phone, and the wide middle gap is for the play button. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;font-family:Archivo,sans-serif;color:#1f1b1b;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#poster{width:1280px;height:720px;background:#f6f6f5;position:relative;overflow:hidden}
+.board{position:absolute;top:56px;width:500px;height:720px;background:#fff;border:2px solid #e6e3e2;border-radius:28px}
+.left{left:-32px;padding:0 0 0 70px}
+.right{left:852px;padding:0 0 0 34px}
+h2{font-size:54px;font-weight:800;letter-spacing:-.025em;height:128px;display:flex;align-items:center}
+.row{height:172px;padding-top:30px;border-top:2px solid #e6e3e2;white-space:nowrap}
+.row b{display:flex;align-items:center;gap:18px;font-size:48px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.row span{display:block;font-size:31px;font-weight:500;color:#5c5756;margin-top:8px}
+.row em{font-style:normal;font-size:28px;font-weight:700;letter-spacing:0;background:#c40000;color:#fff;border-radius:99px;padding:6px 20px}
+</style>
+</head>
+<body>
+<div id="poster" data-out="film/poster.webp" data-w="1280" data-h="720" data-max="60">
+  <div class="board left">
+    <h2>Appointments</h2>
+    <div class="row"><b>Sana<em>New</em></b><span>Skin, tomorrow, 11:30 am</span></div>
+    <div class="row"><b>Ritu</b><span>General, today, 4:30 pm</span></div>
+    <div class="row"><b>Imran</b><span>Dental, tomorrow, 10 am</span></div>
+  </div>
+  <div class="board right">
+    <h2>Admissions</h2>
+    <div class="row"><b>Leela<em>New</em></b><span>Class 1, call back today</span></div>
+    <div class="row"><b>Thomas</b><span>Nursery, check the form</span></div>
+    <div class="row"><b>Rekha</b><span>Class 5, visit on Saturday</span></div>
+  </div>
+</div>
+</body>
+</html>

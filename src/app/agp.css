@@ -1,0 +1,125 @@
+/*
+ * AGP design tokens. One ink in two strengths, one shape of button, flat grounds. Why each colour is what it is: docs/agp/COLOUR.md.
+ * A section names its ground with data-ground; every text, line, field and button inside takes its colour from there.
+ */
+:root {
+  --logo: #c40000; /* the only red on the page */
+  /* oklch(0.92 0.045 h) with h = 12, 50, 160: same lightness and strength, only the hue changes (blush: chroma 0.042, to stay inside sRGB) */
+  --blush: #ffdade;
+  --peach: #ffddca;
+  --mint: #cceeda;
+  --paper: #faf5f3; /* the off-white page: the blush hue, almost gone */
+  --white: #fff; /* only for things that lie on a ground: cards, chat bubbles, button text. Never a ground itself */
+  /* The hue of the ink, almost black. Three steps, so a chapter that opens over another can be seen */
+  --plum: #2c1a36;
+  --plum-deep: #1e1126;
+  --plum-black: #110816;
+  --shade: 54 25 58; /* shadows, as rgb parts */
+  --serif: var(--font-newsreader), Georgia, serif;
+  --gutter: clamp(16px, 2.8vw, 48px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root,
+[data-ground] {
+  --ground: var(--paper); /* data-ground="white" */
+  --ink: #36193a; /* key words, names, buttons: 12:1 or better on every light ground */
+  --soft: #674e6a; /* everything that leads up to them, and notes: 5.6:1 or better */
+  --line: color-mix(in oklab, var(--ink) 20%, transparent);
+  --field: rgb(255 255 255 / 0.7);
+  --button: var(--ink);
+  --button-lit: #512c57;
+  --on-button: var(--white);
+  color: var(--ink);
+}
+[data-ground="blush"] {
+  --ground: var(--blush);
+}
+[data-ground="peach"] {
+  --ground: var(--peach);
+}
+[data-ground="mint"] {
+  --ground: var(--mint);
+}
+[data-ground^="plum"] {
+  --ground: var(--plum);
+  --ink: #ffe8ea; /* 13.7:1 or better */
+  --soft: #baa2bb; /* 6.8:1 or better */
+  --field: rgb(255 255 255 / 0.05);
+  --button: var(--blush);
+  --button-lit: var(--white);
+  --on-button: var(--plum);
+}
+[data-ground="plum-deep"] {
+  --ground: var(--plum-deep);
+}
+[data-ground="plum-black"] {
+  --ground: var(--plum-black);
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* The one headline voice: a quiet lead, then the point. The size is set where it is used. */
+.agp-say {
+  color: var(--soft);
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5.4vw, 6.5rem);
+  font-weight: 380;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.agp-say strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The one button: shaped like a message being sent, because that is what it does. */
+.agp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 16px 16px 4px;
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s, transform 0.18s var(--ease-out);
+}
+.agp-button:hover {
+  background: var(--button-lit);
+}
+.agp-button:active {
+  transform: scale(0.97);
+}
+
+/* A link to a chapter lands where it is fully open, one screen after it starts. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  #jobs,
+  #contact {
+    scroll-margin-top: calc(-100lvh * var(--pace));
+  }
+}

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="fonts" content="Plus Jakarta Sans|Bricolage Grotesque|Big Shoulders Display|Figtree|Cormorant Garamond|Manrope|DM Serif Display|DM Sans|Young Serif|Noto Serif Devanagari|Instrument Sans|Space Grotesk|Schibsted Grotesk|Barlow Condensed">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=DM+Serif+Display&family=Figtree:wght@500;700&family=Instrument+Sans:wght@500;600;700&family=Manrope:wght@600;800&family=Noto+Serif+Devanagari:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Schibsted+Grotesk:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Young+Serif&display=block">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;display:flex;flex-wrap:wrap;gap:10px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.card{width:480px;height:672px;position:relative;overflow:hidden}
+.card>*{position:absolute}
+.card svg{display:block}
+.pill{display:flex;align-items:center;justify-content:center;border-radius:99px;white-space:nowrap}
+.art{left:0;top:0}
+
+/* clinic */
+#clinic{background:#d5efe9;color:#073b36;font-family:"Plus Jakarta Sans"}
+#clinic .brand{left:36px;top:34px;font-size:26px;font-weight:800;display:flex;gap:12px;align-items:center}
+#clinic h1{left:36px;top:92px;font-size:76px;line-height:.98;letter-spacing:-.04em;font-weight:800}
+#clinic .sheet{left:20px;right:20px;bottom:20px;background:#fff;border-radius:30px;padding:26px}
+#clinic .who{font-size:26px;font-weight:800;letter-spacing:-.02em}
+#clinic .sub{font-size:22px;font-weight:500;color:#4c6f6a;margin-top:2px}
+#clinic .btn{height:76px;background:#0a6e62;color:#fff;font-size:28px;font-weight:800;margin-top:20px}
+
+/* school */
+#school{background:#ffc62b;color:#16203a;font-family:"Bricolage Grotesque"}
+#school .brand{left:36px;top:32px;font-size:25px;font-weight:600}
+#school h1{left:34px;top:80px;font-size:80px;line-height:.94;letter-spacing:-.045em;font-weight:800}
+#school .year{left:36px;top:246px;font-size:38px;font-weight:600;letter-spacing:-.02em}
+#school .btn{left:36px;top:304px;height:62px;padding:0 40px;background:#16203a;color:#fff;font-size:28px;font-weight:600}
+
+/* travel */
+#travel{color:#0e2f42;font-family:Figtree}
+#travel .brand{left:0;right:0;top:30px;text-align:center;font-size:23px;font-weight:700}
+#travel h1{left:0;right:0;top:66px;text-align:center;font:900 112px/1 "Big Shoulders Display";letter-spacing:.005em}
+#travel .sub{left:0;right:0;top:184px;text-align:center;font-size:30px;font-weight:500}
+#travel .price{left:32px;bottom:36px;color:#fff}
+#travel .price b{display:block;font:800 60px/1 "Big Shoulders Display"}
+#travel .price span{font-size:22px;font-weight:500;color:#b9d3de}
+#travel .btn{right:30px;bottom:42px;height:68px;padding:0 34px;background:#fff;color:#0e2f42;font-size:26px;font-weight:700}
+
+/* jewellery */
+#jewellery{background:#100e0c;color:#ecdfc3;font-family:"Cormorant Garamond";text-align:center}
+#jewellery .brand{left:0;right:0;top:40px;font-size:25px;font-weight:600;letter-spacing:.34em;padding-left:.34em}
+#jewellery h1{left:20px;right:20px;top:444px;font-size:62px;line-height:1;font-weight:500}
+#jewellery h1 em{display:block;color:#c9a666}
+#jewellery .btn{left:130px;right:130px;bottom:34px;height:58px;border:1.5px solid #6d5a34;font-size:26px;font-weight:600}
+
+/* property */
+#property{background:#e9eee6;color:#123a26;font-family:Manrope}
+#property .brand{left:34px;top:30px;font-size:24px;font-weight:800}
+#property h1{left:30px;top:70px;font-size:90px;letter-spacing:-.055em;font-weight:800;line-height:1.05;white-space:nowrap}
+#property .sub{left:34px;top:170px;font-size:30px;font-weight:600}
+#property .foot{left:0;right:0;bottom:0;height:134px;background:#14402a}
+#property .btn{left:34px;right:34px;bottom:30px;height:74px;background:#fff;color:#123a26;font-size:29px;font-weight:800}
+
+/* salon */
+#salon{background:#ecd6ee;color:#35203d;font-family:"DM Sans"}
+#salon .brand{left:36px;top:32px;font-size:24px;font-weight:700}
+#salon h1{left:34px;top:80px;font:400 76px/.98 "DM Serif Display";letter-spacing:-.01em}
+#salon .days{left:36px;right:36px;top:274px;display:flex;gap:12px}
+#salon .days div{flex:1;height:60px;font-size:24px;font-weight:700;border:2px solid rgba(53,32,61,.28)}
+#salon .days .on{background:#35203d;border-color:#35203d;color:#fff}
+#salon .slots{left:36px;right:36px;top:350px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#salon .slots div{height:60px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+#salon .slots .taken{background:transparent;border:2px dashed rgba(53,32,61,.3);color:rgba(53,32,61,.45);text-decoration:line-through}
+#salon .slots .on{background:#35203d;color:#fff}
+#salon .btn{left:36px;right:36px;bottom:30px;height:72px;background:#7d4f8c;color:#fff;font-size:28px;font-weight:700}
+
+/* cafe */
+#cafe{background:#1d3b30;color:#f4ead4;font-family:Figtree}
+#cafe .brand{left:36px;top:34px;font-size:24px;font-weight:700}
+#cafe h1{left:34px;top:234px;font:400 76px/1.02 "Young Serif";letter-spacing:-.015em}
+#cafe ul{left:36px;right:36px;top:418px;list-style:none;font-size:26px;font-weight:500}
+#cafe li{display:flex;align-items:baseline;gap:12px;padding:5px 0}
+#cafe li i{flex:1;border-bottom:3px dotted rgba(244,234,212,.3)}
+#cafe li b{font-weight:700}
+#cafe .btn{left:36px;right:36px;bottom:30px;height:72px;background:#f4ead4;color:#1d3b30;font-size:28px;font-weight:700}
+
+/* news */
+#news{background:#fbfaf6;color:#151311;font-family:"Noto Serif Devanagari"}
+#news h1{left:0;right:0;top:22px;text-align:center;font-size:96px;font-weight:900;line-height:1.3}
+#news .rule{left:24px;right:24px;top:160px;height:40px;border-top:4px solid #151311;border-bottom:1.5px solid #151311;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:600}
+#news h2{left:24px;right:20px;top:208px;font-size:42px;line-height:1.32;font-weight:800}
+#news .photo{left:24px;top:330px;width:432px;height:178px}
+#news .col{top:524px;width:204px;font-size:25px;line-height:1.38;font-weight:800}
+#news .col p{font-size:20px;font-weight:600;color:#5a544c;margin-top:6px;line-height:1.45}
+#news .c1{left:24px}
+#news .c2{left:252px}
+#news .split{left:240px;top:530px;width:1.5px;height:124px;background:#c9c3b8}
+
+/* inbox */
+#inbox{background:#fff;color:#14201e;font-family:"Instrument Sans"}
+#inbox .head{left:0;right:0;top:0;height:136px;background:#0e5c53;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+#inbox .head h1{font-size:58px;letter-spacing:-.035em;font-weight:700}
+#inbox .head span{height:48px;padding:0 22px;background:#fff;color:#0e5c53;font-size:23px;font-weight:700}
+#inbox ul{left:0;right:0;top:136px;list-style:none}
+#inbox li{height:134px;border-bottom:1.5px solid #e6ebe9;display:flex;gap:18px;padding:34px 26px 0 28px;position:relative}
+#inbox li>i{flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px;font-weight:700}
+#inbox li b{display:block;font-size:29px;font-weight:700;letter-spacing:-.015em}
+#inbox li p{font-size:23px;font-weight:500;color:#556662;margin-top:6px;white-space:nowrap}
+#inbox .tag{position:absolute;right:24px;top:34px;height:38px;padding:0 18px;font-size:20px;font-weight:700}
+#inbox .hot{background:#d9363e;color:#fff}
+#inbox .warm{background:#ffd25e;color:#3d2b00}
+#inbox .new{background:#d4efe3;color:#0b5b3f}
+
+/* stats */
+#stats{background:#1b43d6;color:#fff;font-family:"Space Grotesk"}
+#stats .brand{left:36px;top:36px;font-size:30px;font-weight:500}
+#stats h1{left:26px;top:74px;font-size:208px;line-height:1;letter-spacing:.012em;font-weight:700}
+#stats .sub{left:36px;top:292px;font-size:28px;font-weight:500;color:#c8d4ff}
+#stats .chart{left:36px;right:36px;bottom:30px;height:276px;display:flex;align-items:flex-end;gap:16px}
+#stats .chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:20px;font-weight:500;color:#c8d4ff}
+#stats .chart i{display:block;width:100%;border-radius:10px;background:rgba(255,255,255,.38)}
+#stats .chart .on{color:#d9ff57}
+#stats .chart .on i{background:#d9ff57}
+
+/* invoice */
+#invoice{background:#c9ee6b;color:#12290f;font-family:"Schibsted Grotesk"}
+#invoice .brand{left:36px;top:32px;font-size:25px;font-weight:700}
+#invoice .bill{left:34px;right:34px;top:86px;height:304px;background:#fff;border-radius:22px 22px 0 0;padding:30px}
+#invoice .tear{left:34px;top:389px}
+#invoice .bill p{font-size:23px;font-weight:500;color:#576a53}
+#invoice .bill b{display:block;font-size:94px;font-weight:900;letter-spacing:-.05em;line-height:1.12;margin:4px 0}
+#invoice .stamp{right:40px;top:300px;height:72px;padding:0 18px;border:5px solid #0f7a3d;color:#0f7a3d;border-radius:14px;font-size:40px;font-weight:900;letter-spacing:.06em;transform:rotate(-9deg);display:flex;align-items:center;background:#fff}
+#invoice ol{left:36px;right:36px;top:438px;list-style:none}
+#invoice li{display:flex;gap:20px;align-items:flex-start;height:100px;position:relative}
+#invoice li>i{flex:none;width:48px;height:48px;border-radius:50%;background:#12290f;display:flex;align-items:center;justify-content:center}
+#invoice li:first-child::before{content:"";position:absolute;left:22px;top:52px;width:4px;height:44px;background:#12290f}
+#invoice li b{display:block;font-size:29px;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+#invoice li span{font-size:23px;font-weight:500;color:#33491f}
+
+/* factory */
+#factory{background:#242a31;color:#f2f4f5;font-family:"Barlow Condensed"}
+#factory .brand{left:36px;top:34px;font-size:27px;font-weight:600;color:#aab4bd}
+#factory h1{left:36px;top:74px;font-size:92px;line-height:.95;font-weight:800;text-transform:uppercase}
+#factory .sub{left:36px;top:172px;font-size:34px;font-weight:600;color:#ffd023}
+#factory ol{left:20px;right:20px;top:244px;list-style:none}
+#factory li{height:101px;display:flex;align-items:center;gap:22px;padding:0 20px;border-radius:18px;position:relative;font-size:42px;font-weight:700}
+#factory li>i{flex:none;width:50px;height:50px;border-radius:50%;background:#f2f4f5;display:flex;align-items:center;justify-content:center;z-index:1}
+#factory li span{margin-left:auto;font-size:28px;font-weight:600;color:#aab4bd}
+#factory li+li::before{content:"";position:absolute;left:43px;top:-26px;width:4px;height:52px;background:#f2f4f5}
+#factory .now{background:#ffd023;color:#1c2127}
+#factory .now>i{background:#1c2127}
+#factory .now span{color:#1c2127}
+#factory .now::before{background:#f2f4f5;height:25px;top:0}
+#factory .todo>i{background:#242a31;border:4px solid #57626d}
+#factory .todo::before{background:#57626d;height:25px;top:0}
+</style>
+</head>
+<body>
+
+<section class="card" id="clinic" data-out="cards/clinic.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#0a6e62"/><path d="M17 8v18M8 17h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>Tarang Clinic</div>
+  <h1>See a<br>doctor<br>today.</h1>
+  <svg style="left:268px;top:178px" width="208" height="238" viewBox="0 0 236 270">
+    <defs>
+      <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#fbfefd"/><stop offset="1" stop-color="#b9dfd7"/></linearGradient>
+    </defs>
+    <ellipse cx="118" cy="252" rx="66" ry="9" fill="#a9d5cc"/>
+    <path transform="translate(18 14)" d="M58 14C27 12 9 40 13 76c3 27 18 41 25 72 6 31 10 70 28 70 20 0 14-62 34-62s14 62 34 62c18 0 22-39 28-70 7-31 22-45 25-72 4-36-14-64-45-62-17 1-28 13-42 13S75 15 58 14Z" fill="url(#t1)"/>
+    <path transform="translate(18 14)" d="M32 72c-2-21 9-36 26-38" fill="none" stroke="#bfe4dc" stroke-width="10" stroke-linecap="round"/>
+    <path transform="translate(18 14)" d="M76 41c16 9 32 9 48 0" fill="none" stroke="#cfeae4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M206 16c3 15 7 19 22 22-15 3-19 7-22 22-3-15-7-19-22-22 15-3 19-7 22-22Z" fill="#0a6e62"/>
+  </svg>
+  <div class="sheet">
+    <div class="who">Dr. Meera, Dental</div>
+    <div class="sub">Next free: today, 4:30 pm</div>
+    <div class="pill btn">Book this time</div>
+  </div>
+</section>
+
+<section class="card" id="school" data-out="cards/school.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg class="art" width="480" height="672" viewBox="0 0 480 672">
+    <rect y="628" width="480" height="44" fill="#1f6b4a"/>
+    <!-- wings -->
+    <g fill="#fff6dc"><rect x="34" y="520" width="132" height="110"/><rect x="314" y="520" width="132" height="110"/></g>
+    <g fill="#16203a"><rect x="26" y="506" width="148" height="18" rx="4"/><rect x="306" y="506" width="148" height="18" rx="4"/></g>
+    <!-- centre block -->
+    <rect x="158" y="482" width="164" height="148" fill="#fff"/>
+    <path d="M142 486 240 414l98 72Z" fill="#16203a"/>
+    <circle cx="240" cy="462" r="19" fill="#fff"/><path d="M240 450v12h10" stroke="#16203a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M240 414v-40" stroke="#16203a" stroke-width="4"/><path d="M242 375h38l-10 11 10 11h-38Z" fill="#1f6b4a"/>
+    <path d="M214 630v-62a26 26 0 0 1 52 0v62Z" fill="#16203a"/>
+    <g fill="#3d5a9e">
+      <rect x="172" y="502" width="24" height="34" rx="3"/><rect x="228" y="502" width="24" height="34" rx="3"/><rect x="284" y="502" width="24" height="34" rx="3"/>
+      <rect x="172" y="558" width="24" height="34" rx="3"/><rect x="284" y="558" width="24" height="34" rx="3"/>
+      <rect x="52" y="540" width="24" height="30" rx="3"/><rect x="88" y="540" width="24" height="30" rx="3"/><rect x="124" y="540" width="24" height="30" rx="3"/>
+      <rect x="52" y="586" width="24" height="30" rx="3"/><rect x="88" y="586" width="24" height="30" rx="3"/><rect x="124" y="586" width="24" height="30" rx="3"/>
+      <rect x="332" y="540" width="24" height="30" rx="3"/><rect x="368" y="540" width="24" height="30" rx="3"/><rect x="404" y="540" width="24" height="30" rx="3"/>
+      <rect x="332" y="586" width="24" height="30" rx="3"/><rect x="368" y="586" width="24" height="30" rx="3"/><rect x="404" y="586" width="24" height="30" rx="3"/>
+    </g>
+    <path d="M196 630h88l8 12h-104Z" fill="#e8dcb8"/>
+    <g fill="#16203a"><rect x="14" y="600" width="6" height="34"/><rect x="460" y="600" width="6" height="34"/></g>
+    <g fill="#1f6b4a"><circle cx="17" cy="590" r="24"/><circle cx="463" cy="590" r="24"/></g>
+  </svg>
+  <div class="brand">Little Banyan School</div>
+  <h1>Admissions<br>open</h1>
+  <div class="year">Nursery to Class 8</div>
+  <div class="pill btn">Apply online</div>
+</section>
+
+<section class="card" id="travel" data-out="cards/travel.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg class="art" width="480" height="672" viewBox="0 0 480 672">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8ea"/><stop offset=".55" stop-color="#fbe2c2"/></linearGradient></defs>
+    <rect width="480" height="672" fill="url(#sky)"/>
+    <circle cx="362" cy="282" r="40" fill="#fff6e3"/>
+    <!-- snow range: lit faces then shadow faces -->
+    <path d="M-10 440 74 322l38 44 74-112 62 96 34-34 70 92 48-58 90 100v40H-10Z" fill="#fdfcfb"/>
+    <path d="M186 254l62 96-22 6 24 46-44-30-14 40-4-92-22 16Z" fill="#a8c3d6"/>
+    <path d="M74 322l38 44-16 8 14 34-34-24-2-42Z" fill="#a8c3d6"/>
+    <path d="M282 316l70 92-30-6 8 30-34-40-20 10 18-40Z" fill="#a8c3d6"/>
+    <path d="M400 350l90 100v24l-60-52-18 12Z" fill="#a8c3d6"/>
+    <path d="M-10 442c60-40 100-8 150-34 58-30 92 22 152 6 64-18 116-44 198 4v260H-10Z" fill="#5d8fa6"/>
+    <path d="M-10 494c80-34 130 14 208-4 92-22 144-58 292-12v200H-10Z" fill="#2f6178"/>
+    <path d="M-10 556c70-30 150-6 220 2 100 10 180-44 280-30v150H-10Z" fill="#103a4c"/>
+    <g fill="#103a4c">
+      <path d="M22 566l16-52 16 52Z"/><path d="M46 572l19-70 19 70Z"/><path d="M78 570l14-46 14 46Z"/>
+      <path d="M372 548l15-50 15 50Z"/><path d="M396 546l21-76 21 76Z"/><path d="M432 540l16-54 16 54Z"/>
+    </g>
+  </svg>
+  <div class="brand">Ridgeline Trips</div>
+  <h1>MUNSIYARI</h1>
+  <div class="sub">6 days in January</div>
+  <div class="price"><b>₹15,500</b><span>per person</span></div>
+  <div class="pill btn">See dates</div>
+</section>
+
+<section class="card" id="jewellery" data-out="cards/jewellery.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg class="art" width="480" height="672" viewBox="0 0 480 672">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#3a2e1c"/><stop offset="1" stop-color="#100e0c"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8a6526"/><stop offset=".22" stop-color="#f7e2a6"/><stop offset=".42" stop-color="#a87c31"/>
+        <stop offset=".64" stop-color="#e9c977"/><stop offset=".82" stop-color="#fdf0c4"/><stop offset="1" stop-color="#765218"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="262" r="220" fill="url(#glow)"/>
+    <ellipse cx="240" cy="408" rx="104" ry="11" fill="#000" opacity=".7"/>
+    <g fill="none">
+      <ellipse cx="240" cy="291" rx="108" ry="106" stroke="url(#gold)" stroke-width="19"/>
+      <ellipse cx="240" cy="289" rx="99" ry="97" stroke="#fff3cc" stroke-width="1.6" opacity=".55"/>
+      <ellipse cx="240" cy="292" rx="117" ry="115" stroke="#5d4114" stroke-width="1.4"/>
+    </g>
+    <!-- setting and stone -->
+    <path d="M214 186h52l-9 18h-34Z" fill="url(#gold)"/>
+    <g>
+      <path d="M192 140 214 118h52l22 22Z" fill="#f4f8fb"/>
+      <path d="M192 140h96l-48 52Z" fill="#c3d2de"/>
+      <path d="M214 118 224 140h-32Z" fill="#dbe7ef"/><path d="M266 118 256 140h32Z" fill="#aebfce"/>
+      <path d="M214 118h52l-10 22h-32Z" fill="#fff"/>
+      <path d="M224 140h32l-16 52Z" fill="#eef5fa"/>
+      <path d="M192 140h32l16 52Z" fill="#9fb3c4"/><path d="M256 140h32l-48 52Z" fill="#7e93a8"/>
+    </g>
+    <path d="M209 176l12 24M271 176l-12 24" stroke="#f0d68f" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M292 108c2 14 5 17 19 19-14 2-17 5-19 19-2-14-5-17-19-19 14-2 17-5 19-19Z" fill="#fff"/>
+  </svg>
+  <div class="brand">ARANYA</div>
+  <h1>Rings made<em>by hand.</em></h1>
+  <div class="pill btn">Visit the shop</div>
+</section>
+
+<section class="card" id="property" data-out="cards/property.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg class="art" id="towers" width="480" height="672" viewBox="0 0 480 672">
+    <circle cx="414" cy="262" r="30" fill="#f7d774"/>
+  </svg>
+  <div class="brand">Neemwood Homes</div>
+  <h1>2 &amp; 3 BHK</h1>
+  <div class="sub">flats beside the park</div>
+  <div class="foot"></div>
+  <div class="pill btn">Book a site visit</div>
+</section>
+
+<section class="card" id="salon" data-out="cards/salon.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <div class="brand">Studio Ivy</div>
+  <h1>Pick your<br>time.</h1>
+  <svg style="left:350px;top:40px" width="102" height="196" viewBox="0 0 120 230">
+    <path d="M14 220V72C14 36 34 12 60 12s46 24 46 60v148Z" fill="#f7e9f8"/>
+    <g fill="none" stroke="#35203d" stroke-width="7" stroke-linecap="round">
+      <path d="M43 76 79 160M77 76 41 160"/>
+      <circle cx="35" cy="176" r="15"/><circle cx="85" cy="176" r="15"/>
+    </g>
+    <circle cx="60" cy="118" r="5" fill="#7d4f8c"/>
+  </svg>
+  <div class="days"><div class="pill">Fri 8</div><div class="pill on">Sat 9</div><div class="pill">Sun 10</div></div>
+  <div class="slots"><div>11:00 am</div><div class="taken">12:30 pm</div><div>2:00 pm</div><div>4:30 pm</div><div class="on">6:00 pm</div><div>7:30 pm</div></div>
+  <div class="pill btn">Book 6:00 pm</div>
+</section>
+
+<section class="card" id="cafe" data-out="cards/cafe.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg class="art" width="480" height="672" viewBox="0 0 480 672">
+    <g transform="translate(374 92) scale(.94)">
+      <circle r="142" cx="6" cy="10" fill="#132a21"/>
+      <circle r="140" fill="#f4ead4"/>
+      <circle r="112" fill="none" stroke="#dfd1b2" stroke-width="3"/>
+      <path d="M62 62c40 26 74 18 78-4 3-20-18-34-46-32" transform="rotate(-6)" fill="none" stroke="#fffaf0" stroke-width="20" stroke-linecap="round"/>
+      <circle r="97" fill="#fffaf0"/>
+      <circle r="83" fill="#a96a35"/>
+      <circle r="83" fill="none" stroke="#7a4721" stroke-width="7"/>
+      <!-- rosetta -->
+      <g fill="#f6e2c0" transform="rotate(-35)">
+        <path d="M0-62c12 8 14 20 0 26-14-6-12-18 0-26Z"/>
+        <path d="M-32-38c18-4 30 4 32 14 2-10 14-18 32-14-4 18-18 24-32 22-14 2-28-4-32-22Z"/>
+        <path d="M-44-8c22-6 40 4 44 16 4-12 22-22 44-16-6 22-24 30-44 26-20 4-38-4-44-26Z"/>
+        <path d="M-40 26c20-4 36 4 40 15 4-11 20-19 40-15-8 24-24 33-40 31-16 2-32-7-40-31Z"/>
+        <path d="M0-46v112" stroke="#f6e2c0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+  <div class="brand">Kettle &amp; Clay</div>
+  <h1>Slow<br>mornings.</h1>
+  <ul><li>Filter coffee<i></i><b>₹90</b></li><li>Masala chai<i></i><b>₹60</b></li><li>Banana bread<i></i><b>₹140</b></li></ul>
+  <div class="pill btn">Book a table</div>
+</section>
+
+<section class="card" id="news" lang="hi" data-out="cards/news.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <h1>समाचार</h1>
+  <div class="rule"><span>इंदौर</span><span>शुक्रवार</span><span>पृष्ठ 1</span></div>
+  <h2>शहर में खुलेगा नया<br>पुस्तकालय</h2>
+  <svg class="photo" width="432" height="184" viewBox="0 0 432 184" preserveAspectRatio="xMidYMid slice">
+    <rect width="432" height="184" fill="#c9cdd0"/>
+    <circle cx="368" cy="40" r="20" fill="#eceeef"/>
+    <path d="M0 132c60-30 110-8 160-20 70-18 150-24 272 6v66H0Z" fill="#9aa0a4"/>
+    <rect x="112" y="72" width="208" height="92" fill="#eeeeec"/>
+    <path d="M100 74h232l-116-46Z" fill="#54595e"/>
+    <rect x="104" y="72" width="224" height="10" fill="#3c4045"/>
+    <g fill="#c2c4c4"><rect x="128" y="86" width="14" height="72"/><rect x="164" y="86" width="14" height="72"/><rect x="254" y="86" width="14" height="72"/><rect x="290" y="86" width="14" height="72"/></g>
+    <path d="M198 164v-46a18 18 0 0 1 36 0v46Z" fill="#45494e"/>
+    <rect x="96" y="158" width="240" height="8" fill="#7d8286"/><rect y="164" width="432" height="20" fill="#6c7175"/>
+    <g fill="#565c61"><circle cx="50" cy="128" r="30"/><circle cx="80" cy="140" r="20"/><circle cx="392" cy="132" r="28"/><rect x="47" y="146" width="7" height="22"/><rect x="389" y="148" width="7" height="20"/></g>
+  </svg>
+  <div class="col c1">किसान मेले में उमड़ी भीड़<p>पहले दिन पहुँचे सैकड़ों परिवार</p></div>
+  <div class="split"></div>
+  <div class="col c2">स्कूलों में विज्ञान सप्ताह<p>बच्चों ने दिखाए अपने मॉडल</p></div>
+</section>
+
+<section class="card" id="inbox" data-out="cards/inbox.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <div class="head"><h1>Inbox</h1><span class="pill">4 new</span></div>
+  <ul>
+    <li><i style="background:#ffe1dc;color:#9c2b20">K</i><div><b>Kavya</b><p>Can you do a better price?</p></div><span class="pill tag hot">Hot</span></li>
+    <li><i style="background:#dbe8ff;color:#1f418f">A</i><div><b>Arjun</b><p>Is Sunday 11 am free?</p></div><span class="pill tag warm">Warm</span></li>
+    <li><i style="background:#d4efe3;color:#0b5b3f">F</i><div><b>Farah</b><p>Please send me the fees.</p></div><span class="pill tag new">New</span></li>
+    <li><i style="background:#fff0c9;color:#6b4a00">M</i><div><b>Mohit</b><p>Do you deliver to Rau?</p></div><span class="pill tag new">New</span></li>
+  </ul>
+</section>
+
+<section class="card" id="stats" data-out="cards/stats.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <div class="brand">Bookings in December</div>
+  <h1>318</h1>
+  <div class="sub">up from 262 in November</div>
+  <div class="chart">
+    <div><i style="height:92px"></i>Jul</div><div><i style="height:118px"></i>Aug</div><div><i style="height:104px"></i>Sep</div>
+    <div><i style="height:158px"></i>Oct</div><div><i style="height:192px"></i>Nov</div><div class="on"><i style="height:240px"></i>Dec</div>
+  </div>
+</section>
+
+<section class="card" id="invoice" data-out="cards/invoice.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <div class="brand">Anvay Traders</div>
+  <div class="bill"><p>Invoice 0412</p><b>₹12,400</b><p>Sharma Stores</p><p>Due 20 December</p></div>
+  <svg class="tear" width="412" height="18" viewBox="0 0 412 18"><path id="zig" fill="#fff"/></svg>
+  <div class="stamp">PAID</div>
+  <ol>
+    <li><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9ee6b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></i><div><b>Reminder sent</b><span>Monday, 10:00 am</span></div></li>
+    <li><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9ee6b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></i><div><b>Paid by UPI</b><span>Tuesday, 6:42 pm</span></div></li>
+  </ol>
+</section>
+
+<section class="card" id="factory" data-out="cards/factory.webp" data-w="480" data-h="672" data-max="35" data-min-font="20">
+  <svg style="left:390px;top:16px" width="62" height="62" viewBox="-50 -50 100 100">
+    <g fill="#ffd023" id="gear"></g>
+    <circle r="31" fill="#ffd023"/><circle r="13" fill="#242a31"/>
+  </svg>
+  <div class="brand">Vertex Metalworks</div>
+  <h1>Order 2041</h1>
+  <div class="sub">500 steel brackets</div>
+  <ol>
+    <li><i class="ok"></i>Cutting<span>Done Mon</span></li>
+    <li><i class="ok"></i>Welding<span>Done Wed</span></li>
+    <li class="now"><i><svg width="20" height="20"><circle cx="10" cy="10" r="9" fill="#ffd023"/></svg></i>Painting<span>Now</span></li>
+    <li class="todo"><i></i>Dispatch<span>Friday</span></li>
+  </ol>
+</section>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const add = (parent, tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    parent.appendChild(el);
+    return el;
+  };
+  // property: two towers drawn floor by floor, then trees
+  const towers = document.getElementById("towers");
+  const tower = (x, y, w, floors, wall, shade, glass) => {
+    add(towers, "rect", { x: x - 6, y: y - 12, width: w + 12, height: 12, fill: "#14402a" });
+    add(towers, "rect", { x, y, width: w, height: floors * 46 + 6, fill: wall });
+    add(towers, "rect", { x: x + w - 30, y, width: 30, height: floors * 46 + 6, fill: shade });
+    for (let f = 0; f < floors; f++) {
+      const fy = y + 10 + f * 46;
+      for (let c = 0; c < 2; c++) {
+        const bx = x + 14 + c * ((w - 58) / 2 + 4);
+        const bw = (w - 58) / 2 - 4;
+        add(towers, "rect", { x: bx, y: fy, width: bw, height: 30, fill: glass });
+        add(towers, "rect", { x: bx + bw / 2 - 1.5, y: fy, width: 3, height: 30, fill: wall });
+        add(towers, "rect", { x: bx - 4, y: fy + 27, width: bw + 8, height: 7, fill: "#14402a" });
+      }
+      add(towers, "rect", { x: x + w - 22, y: fy + 4, width: 14, height: 22, fill: glass });
+    }
+  };
+  tower(62, 304, 172, 5, "#ffffff", "#d3dccf", "#86a895");
+  tower(250, 350, 160, 4, "#e2b48c", "#c8936a", "#6d8f7d");
+  const tree = (x, y, r, fill) => {
+    add(towers, "rect", { x: x - 3, y, width: 6, height: 540 - y, fill: "#5a4632" });
+    add(towers, "circle", { cx: x, cy: y, r, fill });
+  };
+  tree(36, 494, 32, "#2f7a4f"); tree(66, 514, 20, "#4b9a68"); tree(240, 512, 22, "#4b9a68");
+  tree(430, 486, 36, "#2f7a4f"); tree(462, 514, 22, "#4b9a68");
+
+  // invoice: torn edge
+  let d = "M0 0";
+  for (let i = 0; i < 12; i++) d += `L${(i + 0.5) * (412 / 12)} 16L${(i + 1) * (412 / 12)} 0`;
+  document.getElementById("zig").setAttribute("d", d + "Z");
+
+  // factory: gear teeth and ticks
+  const gear = document.getElementById("gear");
+  for (let i = 0; i < 9; i++) add(gear, "rect", { x: -7, y: -46, width: 14, height: 20, rx: 3, transform: `rotate(${i * 40})` });
+  for (const el of document.querySelectorAll(".ok")) {
+    el.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#242a31" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+  }
+</script>
+</body>
+</html>
