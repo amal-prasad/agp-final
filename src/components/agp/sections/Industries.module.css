@@ -36,6 +36,7 @@
   width: var(--w);
   /* The cards come up with the columns, one after another */
   transform: translateY(calc((1 - var(--in)) * (30svh + var(--i) * 12svh)));
+  will-change: transform;
 }
 .card img {
   display: block;

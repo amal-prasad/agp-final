@@ -47,6 +47,7 @@
   left: var(--gutter);
   right: var(--gutter);
   top: calc(clamp(16px, 2.6svh, 30px) + 62px);
+  will-change: transform;
 }
 .line :global(.agp-say) {
   font-size: clamp(2rem, min(9.4vw, 6svh), 4rem);
@@ -85,6 +86,11 @@
   left: var(--cx);
   top: var(--cy);
   width: max-content;
+  will-change: transform;
+}
+/* It grows to 1.7 times its size, and a layer would be a blown-up picture of the small one */
+.thing[data-thing="studio"] {
+  will-change: auto;
 }
 .phone {
   width: min(56vw, 30svh);

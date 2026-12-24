@@ -38,6 +38,7 @@
   opacity: calc((1 - var(--wait)) * 3 - 0.6);
   /* Each picture lands on the pile; the ones under it lean back */
   transform: translate(calc(var(--wait) * 90%), calc(var(--done) * -9px)) rotate(calc(var(--wait) * 7deg - var(--done) * 2deg)) scale(calc(1 - var(--done) * 0.03));
+  will-change: transform;
 }
 .shot img {
   display: block;

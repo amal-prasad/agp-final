@@ -23,10 +23,12 @@ export function Industries() {
     const ul = row.current;
     if (!ul) return;
     const walk = Math.min(1, Math.max(0, (s - 0.95) / (SCREENS - 2.1))) * (ul.scrollWidth - ul.clientWidth);
-    const step = Math.trunc(walk - walked.current); // whole pixels: scrollLeft may round
+    const step = walk - walked.current;
     if (!step) return;
-    walked.current += step;
-    if (!drag.current) ul.scrollLeft += step;
+    const from = ul.scrollLeft;
+    if (!drag.current) ul.scrollLeft = from + step;
+    const went = ul.scrollLeft - from;
+    walked.current += Math.abs(went - step) < 1 ? went : step; // browsers round scrollLeft: carry what was lost into the next frame
   };
 
   return (

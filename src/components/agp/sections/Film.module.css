@@ -13,6 +13,7 @@
   font-size: clamp(3rem, 10vw, 11rem);
   text-align: center;
   transform: translate(-50%, calc(-50% - var(--rise) * 92svh));
+  will-change: transform;
 }
 .stage {
   position: absolute;
@@ -20,6 +21,7 @@
   top: calc(50% - 12px);
   width: min(100% - 2 * var(--gutter), (100svh - 150px) * 0.5625);
   transform: translate(-50%, calc(-50% + (1 - var(--rise)) * 104svh)) scale(calc(0.62 + var(--rise) * 0.38));
+  will-change: transform;
 }
 .frame {
   position: relative;

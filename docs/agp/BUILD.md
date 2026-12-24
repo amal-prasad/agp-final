@@ -33,6 +33,7 @@ Not allowed: section eyebrows above headings (use `<Mark>` at the top of a chapt
 - `<Mark time topic>`: chapter line.
 - `<Sheet className tilt>`: sheet that lands square on scroll.
 - `useProgress(ref, "pin" | "enter" | "cross", cb)` and `span(p, a, b)`: scroll progress. In `cb` write `transform`, `opacity` or a CSS variable straight to the element. No React state per frame.
+- Smooth on phones: scroll maths uses `screenHeight()` from that file, never `innerHeight` (it changes as the address bar slides away, and the page jumps). Anything big that moves with the scroll gets `will-change: transform`, or its shadow is painted again on every frame; not if it grows past its own size, that blurs it.
 - `<EnquireLink>`: any "Message us" button. Opens the message box (`<Composer>` in `Enquire.tsx`).
 - `say(text)`: turns `**words**` from the copy file into heavy type.
 - `<Logo title className>`: wordmark in `currentColor`.

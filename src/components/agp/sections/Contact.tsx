@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { company, contact } from "@/content/agp";
-import { span, useProgress } from "@/hooks/useProgress";
+import { screenHeight, span, useProgress } from "@/hooks/useProgress";
 import { Chapter } from "../Chapter";
 import { Composer } from "../Enquire";
 import { Logo } from "../Logo";
@@ -13,10 +13,9 @@ import styles from "./Contact.module.css";
 export function Contact() {
   const root = useRef<HTMLDivElement>(null);
   const footer = useRef<HTMLElement>(null);
-  useProgress(footer, "cross", (p) => {
+  useProgress(footer, "cross", (p, h) => {
     // How much of the footer is on screen: the wordmark has fully risen exactly when the page ends
-    const h = footer.current?.offsetHeight;
-    if (h) footer.current?.style.setProperty("--p", Math.min(1, (p * (innerHeight + h)) / h).toFixed(4));
+    if (h) footer.current?.style.setProperty("--p", Math.min(1, (p * (screenHeight() + h)) / h).toFixed(4));
   });
 
   return (

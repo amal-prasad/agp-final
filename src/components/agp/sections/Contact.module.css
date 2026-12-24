@@ -12,9 +12,11 @@
 .ask {
   max-width: 11ch;
   transform: translateY(calc((1 - var(--in)) * 22svh));
+  will-change: transform;
 }
 .write {
   transform: translateY(calc((1 - var(--in)) * 60svh));
+  will-change: transform;
 }
 .footer {
   opacity: clamp(0, (var(--in) - 0.82) * 6, 1); /* waits until .write has slid clear of it */

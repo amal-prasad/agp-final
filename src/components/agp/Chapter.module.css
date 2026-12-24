@@ -22,6 +22,8 @@
   position: relative;
   height: 100svh;
   transform-origin: 50% 50%;
+  /* A layer of its own, here and on everything big that moves in a chapter. Without it the phone paints the whole screen, soft shadows included, again on every frame */
+  will-change: transform;
 }
 .last {
   height: auto;

@@ -3,7 +3,7 @@
 import { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
 import { answer, company, enquiry, hero, problem } from "@/content/agp";
-import { span, useProgress } from "@/hooks/useProgress";
+import { screenHeight, span, useProgress } from "@/hooks/useProgress";
 import { EnquireLink } from "../Enquire";
 import { Logo } from "../Logo";
 import { Mark } from "../Mark";
@@ -129,7 +129,7 @@ export function Opening() {
   }
 
   // The scene itself is 4.2 screens long; whatever the wrapper has beyond that is the next chapter opening over it.
-  useProgress(wrap, "pin", (p) => draw(Math.min(1, (p * ((wrap.current?.offsetHeight ?? 0) - innerHeight)) / (4.2 * PACE * innerHeight))));
+  useProgress(wrap, "pin", (p, height) => draw(Math.min(1, (p * (height - screenHeight())) / (4.2 * PACE * screenHeight()))));
 
   const below = useRef<HTMLDivElement>(null);
   const bubbles = useRef<HTMLDivElement>(null);

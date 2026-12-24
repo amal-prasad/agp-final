@@ -3,39 +3,60 @@
 import { useEffect, useRef, type RefObject } from "react";
 
 type Mode = "pin" | "enter" | "cross";
-type Entry = { el: HTMLElement; mode: Mode; cb: (p: number) => void; now: number; live: boolean };
+type Entry = { el: HTMLElement; mode: Mode; cb: (p: number, height: number) => void; now: number; live: boolean };
 
 const entries = new Set<Entry>();
 let frame = 0;
 let size = ""; // the window the last frame was drawn for
+let last = 0; // when the last frame of a glide was drawn; 0 while nothing moves
+let tallest = 0;
 
-function target({ el, mode }: Entry, vh: number) {
+/**
+ * The height of the screen with a phone's address bar hidden: the CSS 100lvh that the chapters are built from.
+ * Never use innerHeight for scroll progress. It changes as the bar slides away, and everything on the page jumps with it.
+ */
+export function screenHeight() {
+  if (!tallest) {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;height:100lvh;visibility:hidden";
+    document.body.append(probe);
+    tallest = probe.offsetHeight || innerHeight;
+    probe.remove();
+  }
+  return tallest;
+}
+
+function target({ el, mode }: Entry, vh: number): [p: number, height: number] {
   const r = el.getBoundingClientRect();
   const p =
     mode === "pin" ? -r.top / Math.max(1, r.height - vh)
     : mode === "enter" ? (vh - r.top) / vh
     : (vh - r.top) / (vh + r.height);
-  return Math.min(1, Math.max(0, p));
+  return [Math.min(1, Math.max(0, p)), r.height];
 }
 
-function tick() {
+function tick(time: number) {
   frame = 0;
-  const vh = window.innerHeight;
+  const vh = screenHeight();
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const live = [...entries].filter((e) => e.live);
   const next = live.map((e) => target(e, vh)); // read everything first, then write
-  const resized = size !== (size = `${innerWidth}x${vh}`);
+  const redraw = size !== (size = `${innerWidth}x${vh}`);
+  // By the clock, not by the frame, so a slow frame moves further instead of stuttering. 67 ms is 22% of the gap per frame at 60 Hz
+  const ease = 1 - Math.exp(-(last ? time - last : 1000 / 60) / 67);
   let moving = false;
   live.forEach((e, i) => {
-    const gap = next[i] - e.now;
-    if (!gap && !resized) return;
-    if (Math.abs(gap) < 0.0004 || calm) e.now = next[i];
+    const [to, height] = next[i];
+    const gap = to - e.now;
+    if (!gap && !redraw) return;
+    if (Math.abs(gap) < 0.0001 || calm) e.now = to;
     else {
-      e.now += gap * 0.22; // softens mouse-wheel steps without hijacking native scroll
+      e.now += gap * ease; // softens mouse-wheel steps without hijacking native scroll
       moving = true;
     }
-    e.cb(e.now);
+    e.cb(e.now, height);
   });
+  last = moving ? time : 0;
   if (moving) request();
 }
 
@@ -43,14 +64,20 @@ function request() {
   if (!frame) frame = requestAnimationFrame(tick);
 }
 
+function resized() {
+  tallest = 0;
+  request();
+}
+
 /**
  * Calls `cb` with 0..1 as `ref` scrolls. One shared rAF loop, idle when nothing moves.
  * - pin: progress through a tall wrapper that holds a sticky 100svh stage
  * - enter: 0 when the top edge touches the bottom of the screen, 1 when it reaches the top
  * - cross: 0 when it first appears, 1 when it has fully left
- * Write styles straight to the DOM in `cb` (transform/opacity only); do not set React state every frame.
+ * `cb` also gets the height of `ref`. Write styles straight to the DOM in it (transform/opacity only); do not set React state
+ * every frame, and do not measure in it: chapters before it have already written, so the browser would lay the page out again.
  */
-export function useProgress(ref: RefObject<HTMLElement | null>, mode: Mode, cb: (p: number) => void) {
+export function useProgress(ref: RefObject<HTMLElement | null>, mode: Mode, cb: Entry["cb"]) {
   const latest = useRef(cb);
   useEffect(() => {
     latest.current = cb;
@@ -58,28 +85,32 @@ export function useProgress(ref: RefObject<HTMLElement | null>, mode: Mode, cb: 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const entry: Entry = { el, mode, cb: (p) => latest.current(p), now: 0, live: true };
-    entry.now = target(entry, window.innerHeight);
-    entry.cb(entry.now);
+    const entry: Entry = { el, mode, cb: (p, height) => latest.current(p, height), now: 0, live: true };
+    // Straight to where it belongs, without a glide
+    const jump = () => {
+      const [to, height] = target(entry, screenHeight());
+      entry.now = to;
+      entry.cb(to, height);
+    };
+    jump();
     entries.add(entry);
     const io = new IntersectionObserver(
       ([e]) => {
         entry.live = e.isIntersecting;
         // Off screen, so jump instead of easing: after a leap over it, a chapter must not still be open when it comes back
-        entry.now = target(entry, window.innerHeight);
-        entry.cb(entry.now);
+        jump();
       },
       { rootMargin: "20%" },
     );
     io.observe(el);
     addEventListener("scroll", request, { passive: true });
-    addEventListener("resize", request);
+    addEventListener("resize", resized);
     return () => {
       entries.delete(entry);
       io.disconnect();
       if (!entries.size) {
         removeEventListener("scroll", request);
-        removeEventListener("resize", request);
+        removeEventListener("resize", resized);
       }
     };
   }, [ref, mode]);

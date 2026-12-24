@@ -218,6 +218,7 @@
   background: #171414;
   box-shadow: 0 40px 90px rgb(var(--shade) / 0.24);
   transform: translateY(calc((1 - var(--phone)) * 110svh));
+  will-change: transform;
 }
 .screen {
   display: flex;

@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { span, useProgress } from "@/hooks/useProgress";
+import { screenHeight, span, useProgress } from "@/hooks/useProgress";
 import styles from "./Chapter.module.css";
 import { PACE, type Turn } from "./turns";
 
@@ -40,10 +40,10 @@ export function Chapter({ ground, turn, door, screens, last, rest = 1, onScroll,
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
 
-  useProgress(wrap, "pin", (p) => {
+  useProgress(wrap, "pin", (p, height) => {
     const st = stage.current;
-    if (!wrap.current || !st || !frame.current || matchMedia(FLAT).matches) return;
-    const s = (p * Math.max(0, wrap.current.offsetHeight - innerHeight)) / (innerHeight * PACE);
+    if (!st || !frame.current || matchMedia(FLAT).matches) return;
+    const s = (p * Math.max(0, height - screenHeight())) / (screenHeight() * PACE);
     // Done before the stage is released, so a fast flick never leaves a half-open chapter
     const t = Math.min(1, s / 0.85);
     if (t <= 0) st.style.clipPath = "inset(50%)"; // nothing to see or to click yet
@@ -72,9 +72,9 @@ export function Chapter({ ground, turn, door, screens, last, rest = 1, onScroll,
         // Tabbing into a chapter that is still closed, or already covered, brings it into view
         if (!wrap.current || matchMedia(FLAT).matches || !e.target.matches(":focus-visible")) return;
         const top = wrap.current.getBoundingClientRect().top;
-        const s = -top / (innerHeight * PACE);
+        const s = -top / (screenHeight() * PACE);
         const end = last ? Infinity : screens - 1;
-        if (s < rest - 0.1 || s > end) scrollTo({ top: scrollY + top + innerHeight * PACE * (s < rest ? rest : end) });
+        if (s < rest - 0.1 || s > end) scrollTo({ top: scrollY + top + screenHeight() * PACE * (s < rest ? rest : end) });
       }}
     >
       <div ref={stage} className={styles.stage}>

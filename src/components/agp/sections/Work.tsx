@@ -36,12 +36,14 @@ type Project = typeof work.untouch | typeof work.janshakti;
 function drawStory(root: HTMLElement, project: Project, things: readonly Thing[], raw: number) {
   const n = project.steps.length;
   const at = stepped(raw, n);
-  const wide = innerWidth >= 900;
+  const wide = matchMedia("(min-width: 900px)").matches;
   // Only on the two things that use it: on the root it would restyle everything inside, every frame
   root.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => el.style.setProperty("--at", at.toFixed(4)));
   root.querySelectorAll<HTMLElement>("[data-line]").forEach((el, i) => {
     const v = i - at; // above 0: still to come
-    el.style.opacity = Math.max(0, 1 - Math.abs(v) * 2.3).toFixed(3);
+    const seen = Math.max(0, 1 - Math.abs(v) * 2.3);
+    el.style.opacity = seen.toFixed(3);
+    if (!seen) return;
     el.style.transform = `translateY(${(v * 70).toFixed(1)}px)`;
   });
   root.querySelectorAll<HTMLElement>("[data-thing]").forEach((el) => {
@@ -49,6 +51,7 @@ function drawStory(root: HTMLElement, project: Project, things: readonly Thing[]
     if (!t) return;
     const [x, y, size, tilt, seen] = pose(wide ? t.wide : t.tall, at);
     el.style.opacity = seen.toFixed(3);
+    if (!seen) return; // no need to move what nobody sees
     el.style.transform = `translate(-50%, -50%) translate(calc(var(--ux) * ${x.toFixed(2)}), calc(var(--uy) * ${y.toFixed(2)})) rotate(${tilt.toFixed(2)}deg) scale(${size.toFixed(4)})`;
     el.style.setProperty("--read", span(raw, t.step - 0.25, t.step + 0.5).toFixed(4)); // what plays on the screen itself
   });
